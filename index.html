@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&V OnlyFans · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── RED (default) theme ── */
+  :root {
+    --black: #080608;
+    --red: #cc0000;
+    --red-dark: #800000;
+    --red-pale: #ff4444;
+    --white: #ffffff;
+    --gray: #140a0a;
+    --border: 1.5px solid var(--red);
+
+    /* diamond theme values (inactive) */
+    --d-bg:        #f0f4f8;
+    --d-accent:    #6ab0d4;
+    --d-accent2:   #3a7fbf;
+    --d-pale:      #a8d8f0;
+    --d-white:     #0d1a26;
+    --d-gray:      #dde8f2;
+  }
+
+  /* ── DIAMOND theme ── */
+  body.diamond-mode {
+    --black:    #eaf3fb;
+    --red:      #4da6d9;
+    --red-dark: #1e6fa3;
+    --red-pale: #89ccf0;
+    --white:    #0d1a26;
+    --gray:     #d4e8f5;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+    transition: background 0.6s ease, color 0.6s ease;
+  }
+
+  /* smooth transition for all themed elements */
+  .header, .diamond-hero, .hero-frame,
+  .case-card, .cases-grid, .divider,
+  .about, .about-left, .about-right,
+  .contact, .footer,
+  .contact-btn, .case-tag, .stat,
+  .result-pill, .mini-diamond-row {
+    transition: background 0.6s ease, border-color 0.6s ease, color 0.6s ease,
+                box-shadow 0.6s ease, text-shadow 0.6s ease;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  /* MARQUEE */
+  .header {
+    border-top: var(--border);
+    border-bottom: var(--border);
+    padding: 6px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--red);
+    padding: 0 32px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* DIAMOND HERO */
+  .diamond-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 52px 20px 40px;
+    background: var(--black);
+    border-bottom: var(--border);
+    position: relative;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  /* compress all diamonds vertically so crowns sit lower and gems look less tall */
+  .diamond-hero canvas,
+  .mini-canvas,
+  .float-diamond {
+    transform: scaleY(0.85);
+    transform-origin: 50% 40%; /* смещаем трансформацию вверх, чтобы верхняя часть опускалась сильнее */
+    will-change: transform;
+    display: block;
+    margin-bottom: 36px;
+  }
+
+  /* Для мелких канвасов уменьшаем нижний отступ, чтобы не было лишнего пространства в рядах */
+  .mini-canvas, .float-diamond { margin-bottom: 0; }
+  .diamond-hero .hero-frame {
+    position: absolute;
+    inset: 20px;
+    border: var(--border);
+    pointer-events: none;
+  }
+  .star { position: absolute; color: var(--red); font-size: 16px; }
+  .star.tl { top: -10px; left: -6px; }
+  .star.tr { top: -10px; right: -6px; }
+  .star.bl { bottom: -10px; left: -6px; }
+  .star.br { bottom: -10px; right: -6px; }
+
+  #diamond-main { display: block; filter: drop-shadow(0 0 18px rgba(204,0,0,0.4)); margin-bottom: 36px; }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(70px, 16vw, 180px);
+    line-height: 0.88;
+    color: var(--white);
+    text-shadow: 5px 5px 0 var(--red), 10px 10px 0 var(--red-dark);
+    letter-spacing: 0.03em;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+  .hero-sub {
+    margin-top: 30px;
+    font-size: clamp(11px, 2vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .hero-sub span { opacity: 0.4; margin: 0 12px; }
+  .hero-caption { margin-top: 10px; font-size: 12px; font-style: italic; color: rgba(255,255,255,0.35); }
+  .scroll-hint {
+    margin-top: 44px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(204,0,0,0.55);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.35} 50%{opacity:1} }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center; padding: 36px 48px; gap: 18px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 0.35em; color: var(--red);
+  }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--red); opacity:0.4; }
+
+  /* CASES */
+  .cases { padding: 0 40px 80px; max-width: 1200px; margin: 0 auto; }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    border: var(--border);
+  }
+  .case-card {
+    background: var(--black);
+    border: 1px solid rgba(204,0,0,0.12);
+    padding: 36px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .case-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(204,0,0,0.07) 0%, transparent 55%);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .case-card:hover::before { opacity:1; }
+  .case-card:hover { background: var(--gray); }
+  .case-num {
+    font-family:'Bebas Neue',sans-serif; font-size:64px; color:rgba(204,0,0,0.1);
+    line-height:1; position:absolute; top:12px; right:20px; transition:color 0.3s;
+  }
+  .case-card:hover .case-num { color:rgba(0, 0, 0, 0.28); }
+  .case-tag {
+    display:inline-block; font-size:9px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--red); border:1px solid var(--red); padding:3px 10px; margin-bottom:16px;
+  }
+  .case-title { font-family:'Bebas Neue',sans-serif; font-size:34px; letter-spacing:0.04em; color:var(--white); line-height:1.1; margin-bottom:12px; }
+  .case-desc { font-size:13px; line-height:1.8; color:rgba(255,255,255,0.5); margin-bottom:22px; }
+  .case-results { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+  .result-pill { font-size:10px; font-weight:700; letter-spacing:0.1em; background:rgba(204,0,0,0.13); color:var(--red-pale); padding:4px 12px; border-radius:2px; }
+  .case-link {
+    font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--red); text-decoration:none; border-bottom:1px solid rgba(204,0,0,0.35); padding-bottom:2px;
+    transition:color 0.2s,border-color 0.2s;
+  }
+  .case-link:hover { color:var(--white); border-color:var(--white); }
+
+  /* mini diamond decoration */
+  .mini-diamond-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0;
+  }
+  .mini-diamond-row canvas { display:block; }
+
+  /* ABOUT */
+  .about {
+    border-top:var(--border); border-bottom:var(--border);
+    display:grid; grid-template-columns:1fr 1fr; min-height:420px;
+    position: relative;
+  }
+  .about-left { padding:60px 48px; border-right:var(--border); display:flex; flex-direction:column; justify-content:center; }
+  .about-right { padding:60px 48px; display:flex; flex-direction:column; justify-content:center; }
+  .about-title { font-family:'Bebas Neue',sans-serif; font-size:68px; color:var(--white); text-shadow:4px 4px 0 var(--red); line-height:0.9; margin-bottom:22px; }
+  .about-text { font-size:13px; line-height:1.95; color:rgba(255,255,255,0.55); }
+  .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .stat { border-left:2px solid var(--red); padding-left:16px; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:46px; color:var(--red); line-height:1; }
+  .stat-label { font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-top:4px; }
+
+  /* floating mini diamonds scattered */
+  .float-diamond {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* CONTACT */
+  .contact { text-align:center; padding:90px 40px; position:relative; }
+  .contact-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(56px,11vw,110px); color:var(--white); text-shadow:4px 4px 0 var(--red); margin-bottom:14px; }
+  .contact-sub { font-size:11px; letter-spacing:0.25em; color:rgba(204,0,0,0.65); text-transform:uppercase; margin-bottom:42px; }
+  .contact-links { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .contact-btn {
+    display:inline-block; font-size:10px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--red); text-decoration:none; border:1px solid var(--red); padding:14px 38px;
+    transition:background 0.2s,color 0.2s;
+  }
+  .contact-btn:hover { background:var(--red); color:var(--white); }
+
+  /* FOOTER */
+  .footer {
+    border-top:var(--border); padding:18px 40px; display:flex; justify-content:space-between; align-items:center;
+    font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(204,0,0,0.45); flex-wrap:wrap; gap:8px;
+  }
+
+  /* ── DIAMOND MODE overrides ── */
+  body.diamond-mode ::-webkit-scrollbar-track { background: #d8ecf8; }
+  body.diamond-mode ::-webkit-scrollbar-thumb { background: #4da6d9; }
+
+  body.diamond-mode .hero-title {
+    color: #0d1a26;
+    text-shadow: 3px 3px 0 #6ab0d4, 6px 6px 0 #1e6fa3;
+  }
+  body.diamond-mode .about-title {
+    color: #0d1a26;
+    text-shadow: 3px 3px 0 #6ab0d4;
+  }
+  body.diamond-mode .contact-title {
+    color: #0d1a26;
+    text-shadow: 3px 3px 0 #6ab0d4;
+  }
+  body.diamond-mode .hero-caption {
+    color: rgba(13,26,38,0.45);
+  }
+  body.diamond-mode .about-text {
+    color: rgba(13,26,38,0.65);
+  }
+  body.diamond-mode .case-desc {
+    color: rgba(13,26,38,0.6);
+  }
+  body.diamond-mode .stat-label {
+    color: rgba(13,26,38,0.45);
+  }
+  body.diamond-mode .case-card::before {
+    background: linear-gradient(135deg, rgba(74,166,217,0.10) 0%, transparent 55%);
+  }
+  body.diamond-mode .result-pill {
+    background: rgba(74,166,217,0.15);
+  }
+  body.diamond-mode #diamond-main {
+    filter: drop-shadow(0 0 22px rgba(100,190,255,0.6)) drop-shadow(0 0 8px rgba(200,240,255,0.4));
+    cursor: pointer;
+  }
+  body:not(.diamond-mode) #diamond-main {
+    cursor: pointer;
+  }
+
+  /* ─── DIAMOND MODE - Border colors ─── */
+  body.diamond-mode .header {
+    border-top-color: #4da6d9;
+    border-bottom-color: #4da6d9;
+  }
+  body.diamond-mode .diamond-hero {
+    border-bottom-color: #4da6d9;
+  }
+  body.diamond-mode .hero-frame {
+    border-color: #4da6d9;
+  }
+  body.diamond-mode .about {
+    border-top-color: #4da6d9;
+    border-bottom-color: #4da6d9;
+  }
+  body.diamond-mode .about-left {
+    border-right-color: #4da6d9;
+  }
+  body.diamond-mode .stat {
+    border-left-color: #4da6d9;
+  }
+  body.diamond-mode .contact {
+    border-color: #4da6d9;
+  }
+  body.diamond-mode .footer {
+    border-top-color: #4da6d9;
+  }
+  body.diamond-mode .cases-grid {
+    border-color: #4da6d9;
+  }
+  body.diamond-mode .case-card {
+    border-color: rgba(74,166,217,0.25);
+  }
+  body.diamond-mode .case-card:hover::before {
+    background: linear-gradient(135deg, rgba(74,166,217,0.10) 0%, transparent 55%);
+  }
+  body.diamond-mode .case-num {
+    color: rgba(74,166,217,0.1);
+  }
+  body.diamond-mode .case-tag {
+    color: #4da6d9;
+    border-color: #4da6d9;
+  }
+  body.diamond-mode .contact-btn {
+    color: #4da6d9;
+    border-color: #4da6d9;
+  }
+  body.diamond-mode .contact-btn:hover {
+    background: #4da6d9;
+    color: #0d1a26;
+  }
+  body.diamond-mode .case-link {
+    color: #4da6d9;
+    border-bottom-color: rgba(74,166,217,0.35);
+  }
+  body.diamond-mode .case-link:hover {
+    color: #0d1a26;
+    border-color: #0d1a26;
+  }
+
+  /* ─── DIAMOND MODE - Semi-transparent text ─── */
+  body.diamond-mode .hero-sub {
+    color: #4da6d9;
+  }
+  body.diamond-mode .hero-sub span {
+    opacity: 0.4;
+  }
+  body.diamond-mode .scroll-hint {
+    color: rgba(74,166,217,0.55);
+  }
+  body.diamond-mode .marquee-track span {
+    color: #4da6d9;
+  }
+  body.diamond-mode .divider {
+    color: #4da6d9;
+  }
+  body.diamond-mode .divider::before,
+  body.diamond-mode .divider::after {
+    background-color: #4da6d9;
+  }
+  body.diamond-mode .contact-sub {
+    color: rgba(74,166,217,0.65);
+  }
+  body.diamond-mode .footer {
+    color: rgba(74,166,217,0.45);
+  }
+
+  /* ─── DIAMOND MODE - Glowing/pulsing text ─── */
+  body.diamond-mode #diamond-hint {
+    color: #4da6d9;
+  }
+  body.diamond-mode .star {
+    color: #4da6d9;
+  }
+  body.diamond-mode .hero-eyebrow {
+    color: #4da6d9;
+  }
+  body.diamond-mode .stat-num {
+    color: #4da6d9;
+  }
+
+  /* tooltip hint */
+  #diamond-main::after { content: 'click'; }
+
+  #diamond-hint {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    opacity: 0.5;
+    margin-top: -28px;
+    margin-bottom: 20px;
+    animation: pulse 2.2s ease-in-out infinite;
+    transition: color 0.6s;
+  }
+
+  body.diamond-mode .float-diamond { opacity: 0.75; }
+
+  @media (max-width:700px) {
+    .about { grid-template-columns:1fr; }
+    .about-left { border-right:none; border-bottom:var(--border); }
+    .hero-title { font-size:20vw; }
+    .cases { padding:0 16px 60px; }
+    .divider { padding:28px 16px; }
+    .contact { padding:60px 20px; }
+    .footer { padding:16px 20px; justify-content:center; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="header">
+  <div class="marquee-track">
+    <span>★ L&amp;V OnlyFans</span><span>★ Cases</span><span>★ Consulting</span><span>★ Coaching</span><span>★ Experience</span>
+    <span>★ L&amp;V OnlyFans</span><span>★ Cases</span><span>★ Consulting</span><span>★ Coaching</span><span>★ Experience</span>
+    <span>★ L&amp;V OnlyFans</span><span>★ Cases</span><span>★ Consulting</span><span>★ Coaching</span><span>★ Experience</span>
+    <span>★ L&amp;V OnlyFans</span><span>★ Cases</span><span>★ Consulting</span><span>★ Coaching</span><span>★ Experience</span>
+  </div>
+</div>
+
+<!-- HERO with 3D DIAMOND above title -->
+<section class="diamond-hero">
+  <div class="hero-frame">
+    <span class="star tl">★</span><span class="star tr">★</span>
+    <span class="star bl">★</span><span class="star br">★</span>
+  </div>
+  <p class="hero-eyebrow">★ portfolio ★ official document ★</p>
+  <canvas id="diamond-main" width="280" height="280" title="Click to switch theme"></canvas>
+  <p id="diamond-hint">✦ click to switch theme ✦</p>
+  <h1 class="hero-title">L&amp;V<br>OnlyFans</h1>
+  <p class="hero-sub">Cases <span>·</span> Consulting <span>·</span> Experience <span>·</span> Coaching</p>
+  <p class="hero-caption">official agency document</p>
+  <p class="scroll-hint">↓ scroll down ↓</p>
+</section>
+
+<!-- CASES -->
+<div class="divider">★ our cases ★</div>
+
+<section class="cases">
+  <div class="cases-grid">
+    <div class="case-card">
+      <span class="case-num">01</span>
+      <div class="case-tag">Cases</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">+150% reach</span><span class="result-pill">×2 engagement</span><span class="result-pill">3 months</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+    <div class="case-card">
+      <span class="case-num">02</span>
+      <div class="case-tag">Consulting</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">Strategy</span><span class="result-pill">Revenue +80%</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+    <div class="case-card">
+      <span class="case-num">03</span>
+      <div class="case-tag">Experience</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">Content</span><span class="result-pill">5K+ saves</span><span class="result-pill">Viral</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+    <div class="case-card">
+      <span class="case-num">04</span>
+      <div class="case-tag">Coaching</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">1-on-1 sessions</span><span class="result-pill">Results in 30 days</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+    <div class="case-card">
+      <span class="case-num">05</span>
+      <div class="case-tag">Cases</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">Rebrand</span><span class="result-pill">+80K followers</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+    <div class="case-card">
+      <span class="case-num">06</span>
+      <div class="case-tag">Consulting · Coaching</div>
+      <h2 class="case-title">Project Name</h2>
+      <p class="case-desc">Short description of the case — who the client was, what the goal was, and what was achieved. 2–3 sentences max.</p>
+      <div class="case-results">
+        <span class="result-pill">Full package</span><span class="result-pill">Editorial</span><span class="result-pill">Press</span>
+      </div>
+      <a href="#" class="case-link">View case →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MINI DIAMONDS ROW between sections -->
+<div class="mini-diamond-row">
+  <canvas class="mini-canvas" width="48" height="48" data-speed="0.006" data-phase="0"></canvas>
+  <canvas class="mini-canvas" width="36" height="36" data-speed="0.009" data-phase="1.2"></canvas>
+  <canvas class="mini-canvas" width="56" height="56" data-speed="0.005" data-phase="0.5"></canvas>
+  <canvas class="mini-canvas" width="36" height="36" data-speed="0.011" data-phase="2.1"></canvas>
+  <canvas class="mini-canvas" width="44" height="44" data-speed="0.007" data-phase="3.0"></canvas>
+</div>
+
+<!-- ABOUT -->
+<div class="divider">★ about us ★</div>
+
+<section class="about" id="about-section">
+  <!-- floating mini diamonds inside about -->
+  <canvas class="float-diamond" id="fd1" width="32" height="32" style="top:20px;right:60px;" data-speed="0.007" data-phase="0.8"></canvas>
+  <canvas class="float-diamond" id="fd2" width="24" height="24" style="bottom:30px;left:80px;" data-speed="0.012" data-phase="2.0"></canvas>
+
+  <div class="about-left">
+    <h2 class="about-title">L&amp;V<br>ONLY<br>FANS</h2>
+    <p class="about-text">
+      We are an agency with attitude. We help creators grow their OnlyFans
+      through strategy, content, and hands-on coaching.<br><br>
+      Cases · Consulting · Experience · Coaching —
+      everything you need to make your profile work for you.
+    </p>
+  </div>
+  <div class="about-right">
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">48+</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num">3 yr</div><div class="stat-label">Experience</div></div>
+      <div class="stat"><div class="stat-num">1M+</div><div class="stat-label">Client reach</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Engagement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI DIAMONDS ROW 2 -->
+<div class="mini-diamond-row">
+  <canvas class="mini-canvas" width="40" height="40" data-speed="0.008" data-phase="1.5"></canvas>
+  <canvas class="mini-canvas" width="28" height="28" data-speed="0.013" data-phase="0.3"></canvas>
+  <canvas class="mini-canvas" width="52" height="52" data-speed="0.006" data-phase="2.8"></canvas>
+  <canvas class="mini-canvas" width="28" height="28" data-speed="0.010" data-phase="1.0"></canvas>
+  <canvas class="mini-canvas" width="38" height="38" data-speed="0.007" data-phase="0.6"></canvas>
+  <canvas class="mini-canvas" width="24" height="24" data-speed="0.014" data-phase="3.5"></canvas>
+</div>
+
+<!-- CONTACT -->
+<div class="divider">★ contact ★</div>
+
+<section class="contact">
+  <!-- floating diamonds in contact -->
+  <canvas class="float-diamond" id="fd3" width="28" height="28" style="top:40px;left:5%;position:absolute;" data-speed="0.009" data-phase="1.1"></canvas>
+  <canvas class="float-diamond" id="fd4" width="22" height="22" style="top:60px;right:8%;position:absolute;" data-speed="0.011" data-phase="2.4"></canvas>
+  <h2 class="contact-title">LET'S WORK</h2>
+  <p class="contact-sub">★ reach out to us ★</p>
+  <div class="contact-links">
+    <a href="https://t.me/LVonlyfans" class="contact-btn">Telegram</a>
+    <a href="https://instagram.com/gefallenherz" class="contact-btn">Instagram</a>
+    <a href="mailto:zxcrqwewqe@gmail.com" class="contact-btn">Email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>★ L&amp;V OnlyFans Agency</span>
+  <span>Cases · Consulting · Experience · Coaching</span>
+  <span>official document ★</span>
+</footer>
+
+<script>
+// ─── THEME STATE ─────────────────────────────────────────────────
+let diamondMode = false;
+
+function getDiamondColors() {
+  if (diamondMode) {
+    return {
+      fill:        [180, 225, 255],   // icy blue-white
+      fillAlpha:   0.22,
+      stroke:      'rgba(140,210,255,0.95)',
+      strokeGirdle:'rgba(180,230,255,0.85)',
+      strokeTable: 'rgba(220,245,255,1.0)',
+      glow:        'rgba(140,210,255,0.10)',
+    };
+  }
+  return {
+    fill:        [160, 0, 0],
+    fillAlpha:   0.0,
+    stroke:      'rgba(230,30,30,0.9)',
+    strokeGirdle:'rgba(255,50,50,0.75)',
+    strokeTable: 'rgba(255,70,70,0.9)',
+    glow:        'rgba(200,0,0,0.08)',
+  };
+}
+
+// ─── DIAMOND RENDERER ─────────────────────────────────────────────
+function makeDiamond(canvas, scale, speed, phase) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2;
+  let angle = phase || 0;
+
+  function ringVerts(count, r, y, offset) {
+    const pts = [];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + (offset || 0);
+      pts.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+    }
+    return pts;
+  }
+
+  const tableRing  = ringVerts(6, 0.38, -0.52, 0);
+  const girdleRing = ringVerts(8, 0.72,  0.00, Math.PI / 8);
+  const culet      = [0, 1.05, 0];
+
+  const allFaces = [];
+  allFaces.push({ verts: [...tableRing], fill: 0.08 });
+
+  for (let i = 0; i < 6; i++) {
+    const t0 = tableRing[i], t1 = tableRing[(i+1)%6];
+    const g0 = girdleRing[i], g1 = girdleRing[(i+1)%8], g2 = girdleRing[(i+2)%8];
+    allFaces.push({ verts: [t0, t1, g2, g1], fill: 0.14 + (i%2)*0.08 });
+    allFaces.push({ verts: [t0, g0, g1],      fill: 0.07 + (i%3)*0.05 });
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const g0 = girdleRing[i], g1 = girdleRing[(i+1)%8];
+    allFaces.push({ verts: [g0, g1, culet], fill: 0.18 + (i%3)*0.07 });
+    const gm = [(g0[0]+g1[0])/2,(g0[1]+g1[1])/2,(g0[2]+g1[2])/2];
+    allFaces.push({ verts: [g0, gm, culet], fill: 0.10 + (i%2)*0.06 });
+  }
+
+  function rotY(v, a) { const c=Math.cos(a),s=Math.sin(a); return [v[0]*c-v[2]*s,v[1],v[0]*s+v[2]*c]; }
+  function rotX(v, a) { const c=Math.cos(a),s=Math.sin(a); return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c]; }
+  function project(v) {
+    const fov=3.5, z=v[2]+fov;
+    return [cx+(v[0]/z)*scale*fov, cy+(v[1]/z)*scale*fov];
+  }
+  function faceCentroidZ(pts3d) { return pts3d.reduce((s,v)=>s+v[2],0)/pts3d.length; }
+  function faceNormal(pts3d) {
+    if (pts3d.length<3) return [0,0,1];
+    const ax=pts3d[1][0]-pts3d[0][0],ay=pts3d[1][1]-pts3d[0][1],az=pts3d[1][2]-pts3d[0][2];
+    const bx=pts3d[2][0]-pts3d[0][0],by=pts3d[2][1]-pts3d[0][1],bz=pts3d[2][2]-pts3d[0][2];
+    return [ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx];
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const tilt = 0.32;
+    function rot(v) { return rotX(rotY(v, angle), tilt); }
+
+    const col = getDiamondColors();
+    const [fr, fg, fb] = col.fill;
+
+    const transformed = allFaces.map(face => {
+      const pts3d = face.verts.map(rot);
+      const pts2d = pts3d.map(project);
+      const z = faceCentroidZ(pts3d);
+      const norm = faceNormal(pts3d);
+      const normLen = Math.sqrt(norm[0]*norm[0]+norm[1]*norm[1]+norm[2]*norm[2])||1;
+      const light = [0.4,-0.6,0.7];
+      const lLen = Math.sqrt(light[0]*light[0]+light[1]*light[1]+light[2]*light[2]);
+      const dot = (norm[0]*light[0]+norm[1]*light[1]+norm[2]*light[2])/(normLen*lLen);
+      const shade = Math.abs(dot);
+      return { pts2d, z, fill: face.fill, shade };
+    });
+
+    transformed.sort((a,b) => b.z - a.z);
+
+    for (const f of transformed) {
+      const baseAlpha = diamondMode
+        ? Math.min(0.55, 0.12 + f.fill * 0.5 + f.shade * 0.28)
+        : Math.min(0.60, f.fill + f.shade * 0.22);
+
+      ctx.beginPath();
+      ctx.moveTo(f.pts2d[0][0], f.pts2d[0][1]);
+      for (let i=1; i<f.pts2d.length; i++) ctx.lineTo(f.pts2d[i][0], f.pts2d[i][1]);
+      ctx.closePath();
+
+      if (diamondMode) {
+        // iridescent fill: shift hue slightly per face for prismatic effect
+        const hShift = Math.floor(f.fill * 40);
+        ctx.fillStyle = `rgba(${fr+hShift},${fg+hShift},${fb},${baseAlpha})`;
+      } else {
+        ctx.fillStyle = `rgba(${fr},${fg},${fb},${baseAlpha})`;
+      }
+      ctx.fill();
+      ctx.strokeStyle = col.stroke;
+      ctx.lineWidth = Math.max(0.6, scale * 0.012);
+      ctx.stroke();
+    }
+
+    // Girdle
+    const gPts = girdleRing.map(v => project(rotX(rotY(v,angle),tilt)));
+    ctx.beginPath(); ctx.moveTo(gPts[0][0],gPts[0][1]);
+    for (let i=1; i<gPts.length; i++) ctx.lineTo(gPts[i][0],gPts[i][1]);
+    ctx.closePath();
+    ctx.strokeStyle = col.strokeGirdle;
+    ctx.lineWidth = Math.max(0.8, scale*0.014);
+    ctx.stroke();
+
+    // Table
+    const tPts = tableRing.map(v => project(rotX(rotY(v,angle),tilt)));
+    ctx.beginPath(); ctx.moveTo(tPts[0][0],tPts[0][1]);
+    for (let i=1; i<tPts.length; i++) ctx.lineTo(tPts[i][0],tPts[i][1]);
+    ctx.closePath();
+    ctx.strokeStyle = col.strokeTable;
+    ctx.lineWidth = Math.max(1.0, scale*0.016);
+    ctx.stroke();
+
+    // Glow center
+    if (diamondMode) {
+      const grad = ctx.createRadialGradient(cx,cy-10,4,cx,cy-10,scale*0.9);
+      grad.addColorStop(0,'rgba(180,235,255,0.18)');
+      grad.addColorStop(0.5,'rgba(120,200,255,0.07)');
+      grad.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    }
+
+    angle += speed;
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────
+makeDiamond(document.getElementById('diamond-main'), 88, 0.007, 0);
+
+document.querySelectorAll('.mini-canvas, .float-diamond').forEach(canvas => {
+  const s = Math.min(canvas.width, canvas.height) * 0.36;
+  const speed = parseFloat(canvas.dataset.speed) || 0.008;
+  const phase = parseFloat(canvas.dataset.phase) || 0;
+  makeDiamond(canvas, s, speed, phase);
+});
+
+// ─── THEME TOGGLE ─────────────────────────────────────────────────
+document.getElementById('diamond-main').addEventListener('click', () => {
+  diamondMode = !diamondMode;
+  document.body.classList.toggle('diamond-mode', diamondMode);
+  const hint = document.getElementById('diamond-hint');
+  if (hint) hint.textContent = diamondMode ? '✦ click to go back ✦' : '✦ click to switch theme ✦';
+});
+
+</script>
+</body>
+</html>
